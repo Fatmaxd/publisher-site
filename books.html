@@ -18,11 +18,11 @@ subtitle: اكتشف مجموعتنا من الكتب والأعمال الأد�
                 <a href="{{ book.url | relative_url }}">
                     <div class="book-overview-covers">
                         <div class="boc-front">
-                            <img src="{{ book.cover_front | default: '/assets/images/logo.jpg' }}" alt="{{ book.title }}" loading="lazy">
+                            <img src="{{ book.cover_front | default: '/assets/images/logo.jpg' | relative_url }}" alt="{{ book.title }}" loading="lazy">
                         </div>
                         {% if book.cover_back %}
                         <div class="boc-back">
-                            <img src="{{ book.cover_back }}" alt="{{ book.title }}" loading="lazy">
+                            <img src="{{ book.cover_back | relative_url }}" alt="{{ book.title }}" loading="lazy">
                         </div>
                         {% endif %}
                     </div>

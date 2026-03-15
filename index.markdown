@@ -16,7 +16,7 @@ title: الرئيسية
 
             <div class="hero-cta">
                 <a href="#latest-books" class="btn btn-primary">اكتشف الإصدارات</a>
-                <a href="{{ '/books' | relative_url }}" class="btn">تصفح جميع الكتب</a>
+                <a href="{{ '/books.html' | relative_url }}" class="btn">تصفح جميع الكتب</a>
             </div>
         </div>
     </div>
@@ -37,7 +37,7 @@ title: الرئيسية
                 <article class="book-item">
                     <a href="{{ book.url | relative_url }}">
                         <div class="book-cover-wrapper">
-                            <img src="{{ book.cover_front | default: '/assets/images/logo.jpg' }}" alt="{{ book.title }}" loading="lazy">
+                            <img src="{{ book.cover_front | default: '/assets/images/logo.jpg' | relative_url }}" alt="{{ book.title }}" loading="lazy">
                         </div>
                         <div class="book-info">
                             <h3 class="book-title">{{ book.title }}</h3>
@@ -68,48 +68,6 @@ title: الرئيسية
             <p>نعمل على نشر أعمال أدبية ومسرحية وتاريخية تُكتب بروح صادقة ولغة حيّة.</p>
             <p>نرافق الكاتب من المخطوطة الأولى حتى وصول الكتاب إلى القارئ بتصميم وإخراج يليق بالنص.</p>
             <p>هدفنا ليس كثرة العناوين، بل عناوين تصمد وتترك أثراً.</p>
-        </div>
-    </div>
-
-</section>
-
-<section class="section contact-info" id="contact">
-    <div class="container">
-        <div class="section-header">
-            <h2 class="section-title">تواصل معنا</h2>
-            <p class="section-subtitle">مكتب الدار مفتوح للتعاون والاستفسارات وطلبات النشر</p>
-        </div>
-
-        <div class="contact-details">
-            <div class="contact-item">
-                <h4><i class="fas fa-map-marker-alt"></i> العنوان</h4>
-                <p>{{ site.address }}</p>
-                {% if site.location_map %}
-                <a href="{{ site.location_map }}" target="_blank" rel="noopener">عرض على الخريطة</a>
-                {% endif %}
-            </div>
-
-            <div class="contact-item">
-                <h4><i class="fas fa-phone"></i> الهاتف</h4>
-                <p><a href="tel:{{ site.phone1 }}">{{ site.phone1 }}</a></p>
-                <p><a href="tel:{{ site.phone2 }}">{{ site.phone2 }}</a></p>
-            </div>
-
-            <div class="contact-item">
-                <h4><i class="fas fa-envelope"></i> البريد الإلكتروني</h4>
-                <p><a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
-            </div>
-
-            <div class="contact-item">
-                <h4><i class="fas fa-share-alt"></i> وسائل التواصل</h4>
-                <div class="social-links social-inline">
-                    <a href="{{ site.youtube_url }}" class="social-link" target="_blank" rel="noopener"><i class="fab fa-youtube"></i></a>
-                    <a href="{{ site.whatsapp_number }}" class="social-link" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i></a>
-                    <a href="{{ site.instagram_url }}" class="social-link" target="_blank" rel="noopener"><i class="fab fa-instagram"></i></a>
-                    <a href="{{ site.pinterest_url }}" class="social-link" target="_blank" rel="noopener"><i class="fab fa-pinterest"></i></a>
-                </div>
-                <p>{{ site.instagram_handle }}</p>
-            </div>
         </div>
     </div>
 

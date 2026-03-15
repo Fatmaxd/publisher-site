@@ -1,6 +1,6 @@
 ---
 title: الجمعيات الوطنية
-author: عبدالرحمن الرافعي
+author: عبد الرحمن الرافعي
 layout: book
 status: available
 date: 2026-03-15

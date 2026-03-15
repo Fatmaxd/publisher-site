@@ -27,13 +27,13 @@ layout: default
                 </div>
 
                 {% assign author_books = site.books | where: 'author', page.title %}
-                <div class="books-grid">
+                <div class="books-grid author-books-grid">
                     {% if author_books.size > 0 %}
                         {% for book in author_books %}
-                        <article class="book-item">
+                        <article class="book-item author-book-item">
                             <a href="{{ book.url | relative_url }}">
                                 <div class="book-cover-wrapper">
-                                    <img src="{{ book.cover_front | default: '/assets/images/logo.jpg' }}" alt="{{ book.title }}" loading="lazy">
+                                    <img src="{{ book.cover_front | default: '/assets/images/logo.jpg' | relative_url }}" alt="{{ book.title }}" loading="lazy">
                                 </div>
                                 <div class="book-info">
                                     <h3 class="book-title">{{ book.title }}</h3>

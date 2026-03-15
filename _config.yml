@@ -22,8 +22,8 @@ title: دار المقال
 email: daralmakal@gmail.com
 description: >- # this means to ignore newlines until "baseurl:"
   دار المقال - دار نشر متخصصة في نشر الأعمال الأدبية والتاريخية والفكرية
-baseurl: "" # the subpath of your site, e.g. /blog
-url: "" # the base hostname & protocol for your site, e.g. http://example.com
+baseurl: "/publisher-site" # GitHub Pages project path
+url: "https://fatmaxd.github.io" # GitHub Pages hostname
 
 # Contact Info
 address: "11 شارع زغلول تقاطع ترسا/ هرم/ جيزة"

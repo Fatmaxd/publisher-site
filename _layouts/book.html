@@ -19,12 +19,12 @@ layout: default
                 <div class="book-covers">
                     {% if page.cover_front %}
                     <div class="book-cover-frame">
-                        <img src="{{ page.cover_front }}" alt="{{ page.title }} - الغلاف الأمامي" loading="lazy">
+                        <img src="{{ page.cover_front | relative_url }}" alt="{{ page.title }} - الغلاف الأمامي" loading="lazy">
                     </div>
                     {% endif %}
                     {% if page.cover_back %}
                     <div class="book-cover-frame">
-                        <img src="{{ page.cover_back }}" alt="{{ page.title }} - الغلاف الخلفي" loading="lazy">
+                        <img src="{{ page.cover_back | relative_url }}" alt="{{ page.title }} - الغلاف الخلفي" loading="lazy">
                     </div>
                     {% endif %}
                 </div>
