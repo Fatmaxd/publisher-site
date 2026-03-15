@@ -1,0 +1,45 @@
+---
+layout: page
+title: الكتب والإصدارات
+subtitle: اكتشف مجموعتنا من الكتب والأعمال الأدبية
+---
+
+<section class="section" id="current-releases">
+    <div class="section-header">
+        <h2 class="section-title">الإصدارات الحالية</h2>
+        <p class="section-subtitle">الكتب المتاحة للشراء الآن</p>
+    </div>
+
+    <div class="books-overview-grid">
+        {% assign available_books = site.books | where: "status", "available" | sort: 'date' | reverse %}
+        {% if available_books.size > 0 %}
+            {% for book in available_books %}
+            <article class="book-overview-card">
+                <a href="{{ book.url | relative_url }}">
+                    <div class="book-overview-covers">
+                        <div class="boc-front">
+                            <img src="{{ book.cover_front | default: '/assets/images/logo.jpg' }}" alt="{{ book.title }}" loading="lazy">
+                        </div>
+                        {% if book.cover_back %}
+                        <div class="boc-back">
+                            <img src="{{ book.cover_back }}" alt="{{ book.title }}" loading="lazy">
+                        </div>
+                        {% endif %}
+                    </div>
+                    <div class="book-overview-info">
+                        <h3 class="book-title">{{ book.title }}</h3>
+                        {% if book.subtitle %}
+                        <p class="book-subtitle">{{ book.subtitle }}</p>
+                        {% endif %}
+                        <p class="book-author">{{ book.author }}</p>
+                        <p class="book-excerpt">{{ book.excerpt }}</p>
+                        <span class="book-read-more">اقرأ المزيد ←</span>
+                    </div>
+                </a>
+            </article>
+            {% endfor %}
+        {% else %}
+            <p class="empty-state">لا توجد كتب متاحة حالياً</p>
+        {% endif %}
+    </div>
+</section>

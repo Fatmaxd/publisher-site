@@ -1,0 +1,227 @@
+---
+layout: page
+title: أخبار الدار
+subtitle: آخر الأخبار والفعاليات وكواليس النشر
+---
+
+<section class="section">
+    <div class="posts-list">
+        {% assign posts = site.posts | sort: 'date' | reverse %}
+        {% if posts.size > 0 %}
+            {% for post in posts %}
+            <article class="post-preview">
+                <h2>
+                    <a href="{{ post.url | relative_url }}" style="color: var(--color-accent-bright);">
+                        {{ post.title }}
+                    </a>
+                </h2>
+                <div class="post-meta">
+                    <time datetime="{{ post.date | date_to_xmlschema }}">
+                        <i class="far fa-calendar-alt"></i>
+                        {{ post.date | date: "%d %B %Y" }}
+                    </time>
+                    {% if post.author %}
+                    <span>
+                        <i class="fas fa-user"></i>
+                        {{ post.author }}
+                    </span>
+                    {% endif %}
+                    {% if post.categories %}
+                    <span>
+                        <i class="fas fa-folder"></i>
+                        {{ post.categories | join: ', ' }}
+                    </span>
+                    {% endif %}
+                </div>
+                {% if post.excerpt %}
+                <div class="post-excerpt">
+                    {{ post.excerpt | strip_html | truncatewords: 50 }}
+                </div>
+                {% endif %}
+                <a href="{{ post.url | relative_url }}" class="read-more">
+                    اقرأ المزيد
+                    <i class="fas fa-arrow-left"></i>
+                </a>
+            </article>
+            {% endfor %}
+        {% else %}
+            <!-- Placeholder posts -->
+            <article class="post-preview">
+                <h2>
+                    <a href="#" style="color: var(--color-accent-bright);">
+                        أهلاً بكم في دار النشر
+                    </a>
+                </h2>
+                <div class="post-meta">
+                    <time datetime="2026-03-09">
+                        <i class="far fa-calendar-alt"></i>
+                        ٩ مارس ٢٠٢٦
+                    </time>
+                    <span>
+                        <i class="fas fa-user"></i>
+                        فريق الدار
+                    </span>
+                    <span>
+                        <i class="fas fa-folder"></i>
+                        أخبار
+                    </span>
+                </div>
+                <div class="post-excerpt">
+                    يسعدنا أن نرحب بكم في الموقع الرسمي لدار النشر. نحن دار نشر متخصصة في نشر الأعمال الأدبية والرواية العربية المعاصرة. 
+                    نؤمن بقوة الكلمة ونسعى لفتح آفاق جديدة للكتّاب والقراء. تابعونا لمعرفة آخر الأخبار والإصدارات.
+                </div>
+                <a href="/{{ '2026/03/09/welcome-to-jekyll.html' }}" class="read-more">
+                    اقرأ المزيد
+                    <i class="fas fa-arrow-left"></i>
+                </a>
+            </article>
+            
+            <article class="post-preview">
+                <h2>
+                    <a href="#" style="color: var(--color-accent-bright);">
+                        رحلة النشر: من المخطوطة إلى الكتاب
+                    </a>
+                </h2>
+                <div class="post-meta">
+                    <time datetime="2026-03-05">
+                        <i class="far fa-calendar-alt"></i>
+                        ٥ مارس ٢٠٢٦
+                    </time>
+                    <span>
+                        <i class="fas fa-user"></i>
+                        فريق التحرير
+                    </span>
+                    <span>
+                        <i class="fas fa-folder"></i>
+                        كواليس النشر
+                    </span>
+                </div>
+                <div class="post-excerpt">
+                    كثيراً ما يتساءل الكتّاب عن المراحل التي تمر بها المخطوطة حتى تصبح كتاباً منشوراً. 
+                    في هذا المقال، نأخذكم في جولة خلف الكواليس لنكشف عن رحلة النشر بكل تفاصيلها، 
+                    من التحرير والمراجعة إلى التصميم والطباعة والتوزيع.
+                </div>
+                <a href="#" class="read-more">
+                    اقرأ المزيد
+                    <i class="fas fa-arrow-left"></i>
+                </a>
+            </article>
+            
+            <article class="post-preview">
+                <h2>
+                    <a href="#" style="color: var(--color-accent-bright);">
+                        نصائح للكتّاب الجدد
+                    </a>
+                </h2>
+                <div class="post-meta">
+                    <time datetime="2026-03-01">
+                        <i class="far fa-calendar-alt"></i>
+                        ١ مارس ٢٠٢٦
+                    </time>
+                    <span>
+                        <i class="fas fa-user"></i>
+                        أحمد محمود
+                    </span>
+                    <span>
+                        <i class="fas fa-folder"></i>
+                        نصائح الكتابة
+                    </span>
+                </div>
+                <div class="post-excerpt">
+                    البداية دائماً هي الأصعب. إذا كنت كاتباً مبتدئاً وتحلم بنشر عملك الأول، 
+                    فهذا المقال يقدم لك مجموعة من النصائح العملية التي ستساعدك على تطوير مهاراتك الكتابية 
+                    والاستعداد لرحلة النشر.
+                </div>
+                <a href="#" class="read-more">
+                    اقرأ المزيد
+                    <i class="fas fa-arrow-left"></i>
+                </a>
+            </article>
+            
+            <article class="post-preview">
+                <h2>
+                    <a href="#" style="color: var(--color-accent-bright);">
+                        معرض القاهرة الدولي للكتاب ٢٠٢٦
+                    </a>
+                </h2>
+                <div class="post-meta">
+                    <time datetime="2026-02-25">
+                        <i class="far fa-calendar-alt"></i>
+                        ٢٥ فبراير ٢٠٢٦
+                    </time>
+                    <span>
+                        <i class="fas fa-user"></i>
+                        فريق الدار
+                    </span>
+                    <span>
+                        <i class="fas fa-folder"></i>
+                        فعاليات
+                    </span>
+                </div>
+                <div class="post-excerpt">
+                    يسعدنا الإعلان عن مشاركتنا في معرض القاهرة الدولي للكتاب ٢٠٢٦. 
+                    سنعرض أحدث إصداراتنا ونستضيف مجموعة من كتابنا لتوقيع كتبهم والتفاعل مع القراء. 
+                    نتطلع لرؤيتكم هناك!
+                </div>
+                <a href="#" class="read-more">
+                    اقرأ المزيد
+                    <i class="fas fa-arrow-left"></i>
+                </a>
+            </article>
+            
+            <div style="text-align: center; margin-top: var(--spacing-lg); padding: var(--spacing-md); background: rgba(212, 160, 23, 0.1); border-radius: 12px; border: 1px solid rgba(212, 160, 23, 0.2);">
+                <p style="color: var(--color-text-muted); font-size: 0.95rem;">
+                    <i class="fas fa-info-circle"></i>
+                    <strong>ملاحظة للمطور:</strong>
+                    هذه مقالات تجريبية. لإضافة مقالات حقيقية، أنشئ ملفات في مجلد <code>_posts/</code> 
+                    بالصيغة: <code>YYYY-MM-DD-title.markdown</code>
+                </p>
+            </div>
+        {% endif %}
+    </div>
+</section>
+
+<!-- Categories or Topics -->
+<section class="section">
+    <div class="container">
+        <div class="card" style="text-align: center; padding: var(--spacing-lg); background: linear-gradient(135deg, rgba(212, 160, 23, 0.15) 0%, rgba(42, 77, 105, 0.15) 100%);">
+            <h3 style="margin-bottom: var(--spacing-md);">
+                <i class="fas fa-tags"></i>
+                تصفح حسب الموضوع
+            </h3>
+            <div style="display: flex; flex-wrap: wrap; gap: var(--spacing-sm); justify-content: center;">
+                <a href="#" class="btn btn-secondary" style="padding: 0.75rem 1.5rem;">أخبار الدار</a>
+                <a href="#" class="btn btn-secondary" style="padding: 0.75rem 1.5rem;">كواليس النشر</a>
+                <a href="#" class="btn btn-secondary" style="padding: 0.75rem 1.5rem;">مقابلات</a>
+                <a href="#" class="btn btn-secondary" style="padding: 0.75rem 1.5rem;">فعاليات</a>
+                <a href="#" class="btn btn-secondary" style="padding: 0.75rem 1.5rem;">نصائح الكتابة</a>
+                <a href="#" class="btn btn-secondary" style="padding: 0.75rem 1.5rem;">إصدارات جديدة</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Newsletter Signup (Optional) -->
+<section class="section">
+    <div class="container">
+        <div class="card" style="text-align: center; padding: var(--spacing-xl); background: linear-gradient(135deg, rgba(139, 38, 53, 0.2) 0%, rgba(212, 160, 23, 0.2) 100%);">
+            <h2 style="font-size: clamp(2rem, 4vw, 3rem); margin-bottom: var(--spacing-sm);">
+                <i class="fas fa-envelope-open-text"></i>
+                اشترك في نشرتنا البريدية
+            </h2>
+            <p style="font-size: 1.2rem; color: var(--color-text-light); margin-bottom: var(--spacing-md); max-width: 600px; margin-left: auto; margin-right: auto;">
+                احصل على آخر الأخبار والإصدارات والعروض الخاصة مباشرة في بريدك الإلكتروني
+            </p>
+            <form action="https://formspree.io/f/YOUR_FORM_ID" method="POST" style="max-width: 500px; margin: 0 auto; display: flex; gap: var(--spacing-sm); flex-wrap: wrap;">
+                <input type="email" name="email" placeholder="بريدك الإلكتروني" class="form-input" style="flex: 1; min-width: 250px;" required>
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-paper-plane"></i>
+                    اشترك الآن
+                </button>
+            </form>
+            <p style="font-size: 0.9rem; color: var(--color-text-muted); margin-top: var(--spacing-sm); text-align: center;">
+                <strong>ملاحظة:</strong> يجب تفعيل نموذج Formspree أو استخدام خدمة بريد إلكتروني
+            </p>
+        </div>
+    </div>
+</section>

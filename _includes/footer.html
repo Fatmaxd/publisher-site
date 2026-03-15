@@ -1,0 +1,51 @@
+<footer class="site-footer">
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-section about-section">
+                <h3>{{ site.title }}</h3>
+                <p class="description">{{ site.description }}</p>
+            </div>
+            
+            <div class="footer-section links-section">
+                <h4>روابط سريعة</h4>
+                <ul>
+                    <li><a href="{{ '/' | relative_url }}">الرئيسية</a></li>
+                    <li><a href="{{ '/books' | relative_url }}">الكتب</a></li>
+                    <li><a href="{{ '/authors' | relative_url }}">المؤلفين</a></li>
+                    <li><a href="{{ '/services' | relative_url }}">خدمات النشر</a></li>
+                    <li><a href="{{ '/news' | relative_url }}">أخبار الدار</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section contact-section">
+                <h4>تواصل معنا</h4>
+                <p><i class="fas fa-map-marker-alt"></i> {{ site.address }}</p>
+                <p dir="ltr" class="phone-line"><i class="fas fa-phone"></i> {{ site.phone1 }}</p>
+                <p dir="ltr" class="phone-line"><i class="fas fa-phone"></i> {{ site.phone2 }}</p>
+                <p><i class="fas fa-envelope"></i> {{ site.email }}</p>
+            </div>
+            
+            <div class="footer-section social-section">
+                <h4>تابعنا</h4>
+                <div class="social-links">
+                    <a href="{{ site.youtube_url }}" class="social-link" aria-label="YouTube" target="_blank" rel="noopener">
+                        <i class="fab fa-youtube"></i>
+                    </a>
+                    <a href="{{ site.whatsapp_number }}" class="social-link" aria-label="WhatsApp" target="_blank" rel="noopener">
+                        <i class="fab fa-whatsapp"></i>
+                    </a>
+                    <a href="{{ site.instagram_url }}" class="social-link" aria-label="Instagram" target="_blank" rel="noopener">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="{{ site.pinterest_url }}" class="social-link" aria-label="Pinterest" target="_blank" rel="noopener">
+                        <i class="fab fa-pinterest"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; {{ 'now' | date: "%Y" }} {{ site.title }}. جميع الحقوق محفوظة.</p>
+        </div>
+    </div>
+</footer>

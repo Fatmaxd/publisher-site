@@ -1,0 +1,47 @@
+---
+layout: default
+---
+
+<div class="page">
+    <div class="page-header">
+        <div class="container">
+            <h1 class="page-title">{{ page.title }}</h1>
+            {% if page.subtitle %}
+            <p class="page-subtitle">{{ page.subtitle }}</p>
+            {% endif %}
+            <p class="book-author-line"><strong>بقلم:</strong> {{ page.author }}</p>
+        </div>
+    </div>
+
+    <div class="page-content">
+        <div class="container">
+            <div class="book-detail">
+                <div class="book-covers">
+                    {% if page.cover_front %}
+                    <div class="book-cover-frame">
+                        <img src="{{ page.cover_front }}" alt="{{ page.title }} - الغلاف الأمامي" loading="lazy">
+                    </div>
+                    {% endif %}
+                    {% if page.cover_back %}
+                    <div class="book-cover-frame">
+                        <img src="{{ page.cover_back }}" alt="{{ page.title }} - الغلاف الخلفي" loading="lazy">
+                    </div>
+                    {% endif %}
+                </div>
+
+                <div class="book-info-section">
+                    <div class="book-details">
+                        {{ content }}
+                    </div>
+
+                    <div class="book-actions">
+                        <a href="{{ site.whatsapp_number }}" class="btn btn-primary" target="_blank" rel="noopener">
+                            <i class="fab fa-whatsapp"></i>
+                            تواصل للشراء
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

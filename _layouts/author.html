@@ -1,0 +1,54 @@
+---
+layout: default
+---
+
+<div class="page">
+    <div class="page-header">
+        <div class="container">
+            <h1 class="page-title">{{ page.title }}</h1>
+            {% if page.bio %}
+            <p class="page-subtitle">{{ page.bio }}</p>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="page-content">
+        <div class="container">
+            <div class="author-detail">
+
+                <div class="author-content">
+                    {{ content }}
+                </div>
+            </div>
+
+            <section class="section section-compact">
+                <div class="section-header">
+                    <h2 class="section-title">كتب {{ page.title }}</h2>
+                </div>
+
+                {% assign author_books = site.books | where: 'author', page.title %}
+                <div class="books-grid">
+                    {% if author_books.size > 0 %}
+                        {% for book in author_books %}
+                        <article class="book-item">
+                            <a href="{{ book.url | relative_url }}">
+                                <div class="book-cover-wrapper">
+                                    <img src="{{ book.cover_front | default: '/assets/images/logo.jpg' }}" alt="{{ book.title }}" loading="lazy">
+                                </div>
+                                <div class="book-info">
+                                    <h3 class="book-title">{{ book.title }}</h3>
+                                    {% if book.subtitle %}
+                                    <p class="book-subtitle">{{ book.subtitle }}</p>
+                                    {% endif %}
+                                </div>
+                            </a>
+                        </article>
+                        {% endfor %}
+                    {% else %}
+                        <p class="empty-state">لا توجد كتب منشورة لهذا الكاتب حالياً</p>
+                    {% endif %}
+                </div>
+            </section>
+        </div>
+    </div>
+</div>

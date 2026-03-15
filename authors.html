@@ -1,0 +1,27 @@
+---
+layout: page
+title: ركن المؤلفين
+subtitle: تعرف على كتابنا المبدعين
+---
+
+<section class="section">
+    <div class="section-header">
+        <h2 class="section-title">كتابنا</h2>
+        <p class="section-subtitle">أصوات أدبية نؤمن بتجربتها ونرافقها حتى تصل إلى القارئ</p>
+    </div>
+
+    <div class="authors-grid">
+        {% if site.authors.size > 0 %}
+            {% for author in site.authors %}
+            <article class="author-item">
+                <a href="{{ author.url | relative_url }}">
+                    <h3 class="author-name">{{ author.title }}</h3>
+                    <p class="author-bio">{{ author.bio }}</p>
+                </a>
+            </article>
+            {% endfor %}
+        {% else %}
+            <p class="empty-state">لا يوجد مؤلفون متاحون حالياً</p>
+        {% endif %}
+    </div>
+</section>
